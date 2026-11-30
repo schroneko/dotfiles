@@ -1,5 +1,5 @@
 #!/bin/bash
-# Keep Homebrew apps and mise tools the same on every Mac.
+# Keep Homebrew apps the same on every Mac.
 #
 #   scripts/sync.sh               sync (the LaunchAgent runs this every hour)
 #   scripts/sync.sh --dry-run     print what would change; touches nothing
@@ -168,6 +168,56 @@ apply_brewfile() {
     brew cleanup --prune=all -q || warn "brew cleanup"
 }
 
+ensure_tailcat_ssh() {
+    command -v tailcat >/dev/null 2>&1 || { warn "tailcat not installed yet"; return 0; }
+    local dir="$HOME/.config/tailcat"
+    local plist="$HOME/Library/LaunchAgents/com.schroneko.tailcat-ssh.plist"
+    local label="com.schroneko.tailcat-ssh"
+    local domain="gui/$(id -u)"
+    [[ -f "$dir/authorized_keys" ]] || { warn "tailcat authorized_keys missing"; return 0; }
+    mkdir -p "$dir" "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
+    if [[ ! -f "$dir/keys/default.private.json" ]]; then
+        tailcat genkey --key=default --fixed-region >"$dir/server-address.txt" 2>"$dir/genkey.log" \
+            || { warn "tailcat genkey"; return 0; }
+    fi
+    local tmp_plist="$plist.tmp"
+    cat >"$tmp_plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>$label</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>$(command -v tailcat)</string>
+        <string>serve</string>
+        <string>--allow=nodekey:4b7a5d4ea7ee62b0a920660d245de3b332cc52a9a62a99e5949ba21f575cb40b</string>
+        <string>--ssh-authorized-keys=$dir/authorized_keys</string>
+        <string>ssh</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>$HOME/Library/Logs/tailcat-ssh.log</string>
+    <key>StandardErrorPath</key>
+    <string>$HOME/Library/Logs/tailcat-ssh.log</string>
+</dict>
+</plist>
+EOF
+    if [[ ! -f "$plist" ]] || ! cmp -s "$tmp_plist" "$plist"; then
+        mv "$tmp_plist" "$plist"
+        launchctl bootout "$domain/$label" 2>/dev/null || true
+        launchctl bootstrap "$domain" "$plist" || warn "tailcat launchctl bootstrap"
+    else
+        rm -f "$tmp_plist"
+        launchctl print "$domain/$label" >/dev/null 2>&1 \
+            || launchctl bootstrap "$domain" "$plist" || warn "tailcat launchctl bootstrap"
+    fi
+}
+
 commit_and_push() {
     git -C "$REPO" add -- Brewfile
     if git -C "$REPO" diff --cached --quiet -- Brewfile; then return 0; fi
@@ -198,14 +248,13 @@ merge_local_changes "$TMP/Brewfile"
 plan_apply
 
 if (( DRY )); then
-    log "would then: brew upgrade --formula, upgrade casks without auto_updates, approve nested apps, brew cleanup --prune=all, mise install/upgrade, commit and push"
+    log "would then: brew upgrade --formula, upgrade casks without auto_updates, approve nested apps, brew cleanup --prune=all, tailcat ssh agent, commit and push"
     exit 0
 fi
 
 write_brewfile "$TMP/Brewfile" "$BREWFILE"
 apply_brewfile
-log "mise install / upgrade"
-{ mise install && mise upgrade; } || warn "mise"
+ensure_tailcat_ssh || warn "tailcat-ssh"
 installed_keys "$TMP/installed"
 mkdir -p "$(dirname "$STATE")"
 cp "$TMP/installed" "$STATE"

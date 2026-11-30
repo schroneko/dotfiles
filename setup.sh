@@ -7,7 +7,7 @@ set -euo pipefail
 REPO_URL="git@github.com:schroneko/dotfiles.git"
 DOTFILES="$HOME/ghq/github.com/schroneko/dotfiles"
 AGENT="com.schroneko.dotfiles-sync"
-LINKS=".zshrc .zshenv .gitconfig .ssh/config .config/nvim/init.lua .config/mise/config.toml Library/KeyBindings/DefaultKeyBinding.dict"
+LINKS=".zshrc .zshenv .gitconfig .ssh/config .config/nvim/init.lua Library/KeyBindings/DefaultKeyBinding.dict"
 
 link_files() {
     local f
