@@ -37,11 +37,6 @@ nnoremap ;; :
 cnoreabbrev %y silent %y
 
 let s:dotfiles_dir = fnamemodify(resolve(expand('<sfile>:p')), ':h')
-let s:mise_shims = expand('~/.local/share/mise/shims')
-if isdirectory(s:mise_shims) && index(split($PATH, ':'), s:mise_shims) < 0
-    let $PATH = s:mise_shims . ':' . $PATH
-endif
-
 let s:required_path_entries = ['/opt/homebrew/bin', '/usr/local/bin', '/usr/bin', '/bin', '/usr/sbin', '/sbin']
 let s:stable_path_entries = split($PATH, ':')
 for s:path_entry in s:required_path_entries
@@ -58,7 +53,6 @@ endfunction
 function! s:resolve_executable(name) abort
     let l:candidates = [
                 \ exepath(a:name),
-                \ expand('~/.local/share/mise/shims/' . a:name),
                 \ expand('~/.volta/bin/' . a:name),
                 \ '/opt/homebrew/bin/' . a:name,
                 \ '/usr/local/bin/' . a:name,
