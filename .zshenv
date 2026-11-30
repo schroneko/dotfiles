@@ -19,8 +19,3 @@ if [ -e "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
 fi
 
-if [ -x /opt/homebrew/bin/mise ]; then
-    eval "$(/opt/homebrew/bin/mise activate zsh)"
-elif command -v mise > /dev/null 2>&1; then
-    eval "$(mise activate zsh)"
-fi
