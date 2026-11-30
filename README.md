@@ -18,7 +18,6 @@ Homebrew の導入、この repo の clone、設定ファイルのリンク、`s
 - `.gitconfig`
 - `.ssh/config`
 - `.config/nvim/init.lua`
-- `.config/mise/config.toml`
 - `Library/KeyBindings/DefaultKeyBinding.dict`
 
 ## アプリの同期
@@ -30,7 +29,7 @@ LaunchAgent `com.schroneko.dotfiles-sync` が、ログイン時と1時間ごと�
 3. `Brewfile` 通りに、足りないものを入れ、`Brewfile` にないものを消します。
 4. formula と、`auto_updates` を持たない cask を `brew upgrade` します。自分で更新するアプリはアプリ自身に任せます。バックグラウンドで更新すると空のアプリが残ることがあったためです。
 5. `scripts/homebrew-approve-nested-apps.sh` で、cask の中に入っているアプリの承認をします。
-6. `mise install` と `mise upgrade` をします。
+6. tailcat の SSH エージェントが常駐しているかを確認します。
 7. `Brewfile` に差分があれば commit して push します。
 
 ghq の repo は Mac 間で同期しません。必要なときに `ghq get` で clone します。
