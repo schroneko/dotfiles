@@ -1,7 +1,0 @@
-[tools]
-bun = "latest"
-fzf = "latest"
-node = "lts"
-uv = "latest"
-"npm:chrome-devtools-mcp" = "latest"
-"npm:wrangler" = "latest"
