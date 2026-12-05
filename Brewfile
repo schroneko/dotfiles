@@ -51,4 +51,3 @@ cask "schroneko/cdpclick/cdpclick", trusted: true
 cask "schroneko/exbright/exbright"
 cask "slack"
 cask "t3-code"
-cask "tailscale-app"
