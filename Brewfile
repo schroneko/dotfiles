@@ -6,7 +6,6 @@ tap "schroneko/exbright", trusted: true
 tap "schroneko/hithint", trusted: true
 tap "schroneko/nicevoice-app", "https://github.com/schroneko/homebrew-nicevoice.git", trusted: true
 brew "bun"
-brew "cloudflared", restart_service: :changed
 brew "coreutils"
 brew "ffmpeg"
 brew "flyctl"
