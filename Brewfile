@@ -14,7 +14,6 @@ cask "claude"
 cask "discord"
 cask "fayazara/tap/screendrop", trusted: true
 cask "google-chrome"
-cask "google-drive"
 cask "grok-bot"
 cask "homerow"
 cask "rectangle"
