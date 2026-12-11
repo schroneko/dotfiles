@@ -7,7 +7,6 @@ tap "schroneko/hithint", trusted: true
 tap "schroneko/nicevoice-app", "https://github.com/schroneko/homebrew-nicevoice.git", trusted: true
 brew "tailcat"
 cask "1password"
-cask "1password-cli"
 cask "bambu-studio"
 cask "beeper"
 cask "blender"
