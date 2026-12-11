@@ -8,7 +8,6 @@ tap "schroneko/nicevoice-app", "https://github.com/schroneko/homebrew-nicevoice.
 brew "tailcat"
 cask "1password"
 cask "bambu-studio"
-cask "beeper"
 cask "blender"
 cask "chatgpt"
 cask "claude"
