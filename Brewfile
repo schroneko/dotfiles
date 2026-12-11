@@ -6,6 +6,7 @@ tap "schroneko/exbright", trusted: true
 tap "schroneko/hithint", trusted: true
 tap "schroneko/nicevoice-app", "https://github.com/schroneko/homebrew-nicevoice.git", trusted: true
 brew "ffmpeg"
+brew "git-lfs"
 brew "hf"
 brew "node"
 brew "tailcat"
