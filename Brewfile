@@ -5,10 +5,7 @@ tap "schroneko/cdpclick", trusted: true
 tap "schroneko/exbright", trusted: true
 tap "schroneko/hithint", trusted: true
 tap "schroneko/nicevoice-app", "https://github.com/schroneko/homebrew-nicevoice.git", trusted: true
-brew "ffmpeg"
-brew "node"
 brew "tailcat"
-brew "yt-dlp"
 cask "1password"
 cask "1password-cli"
 cask "bambu-studio"
