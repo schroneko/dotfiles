@@ -15,11 +15,7 @@ elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
-if command -v nvim &> /dev/null; then
-    export MANPAGER="nvim +Man!"
-else
-    export MANPAGER="col -b -x|vim -R -c 'set ft=man nolist nomod noma' -"
-fi
+export MANPAGER="col -b -x|vim -R -c 'set ft=man nolist nomod noma' -"
 
 _dotagents_repo="${GHQ_ROOT:-$HOME/ghq}/github.com/schroneko/dotagents"
 if [[ -d "${_dotagents_repo}/.git" ]] && ! git -C "${_dotagents_repo}" config --get filter.claude-model.clean &>/dev/null; then
@@ -58,10 +54,6 @@ fi
 
 alias grep='grep --color=auto'
 
-if command -v nvim &> /dev/null; then
-    alias vim='nvim'
-    alias vi='nvim'
-fi
 
 note() {
   ${EDITOR:-vim} -c "setlocal buftype=nofile bufhidden=wipe noswapfile filetype=markdown"
@@ -80,22 +72,6 @@ claude() {
 
 
 
-if command -v fzf &> /dev/null; then
-    source <(fzf --zsh)
-
-    if command -v ghq &> /dev/null; then
-        function ghq-fzf() {
-            local repo=$(ghq list -p | fzf)
-            if [[ -n "$repo" ]]; then
-                BUFFER="cd ${(q)repo}"
-                zle accept-line
-            fi
-            zle reset-prompt
-        }
-        zle -N ghq-fzf
-        bindkey '^G' ghq-fzf
-    fi
-fi
 
 precmd() {
   if [ -z "$_FIRST_PROMPT" ]; then
@@ -145,23 +121,6 @@ _git_prompt_info() {
 PROMPT='%F{cyan}%~%f$(_git_prompt_info)
 ❯ '
 
-pdfview() {
-  local pdf="$1"
-  local dpi="${2:-200}"
-  local pages=$(mutool info "$pdf" 2>/dev/null | grep "^Pages:" | awk '{print $2}')
-
-  if [[ "$pages" -gt 50 ]]; then
-    echo "This PDF has $pages pages. Continue? [y/N]"
-    read -r answer
-    [[ "$answer" != [yY] ]] && return 0
-  fi
-
-  local tmp_dir="/tmp/pdfview_$$"
-  mkdir -p "$tmp_dir"
-  mutool draw -o "$tmp_dir/page%d.png" -r "$dpi" "$pdf"
-  timg -W "$tmp_dir"/page*.png
-  rm -rf "$tmp_dir"
-}
 
 export PATH="/Users/username/.antigravity/antigravity/bin:$PATH"
 

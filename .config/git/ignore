@@ -1,0 +1,15 @@
+**/.claude/settings.local.json
+
+output/
+
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.DS_Store
+
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
