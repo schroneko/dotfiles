@@ -5,6 +5,7 @@ tap "schroneko/cdpclick", trusted: true
 tap "schroneko/exbright", trusted: true
 tap "schroneko/hithint", trusted: true
 tap "schroneko/nicevoice-app", "https://github.com/schroneko/homebrew-nicevoice.git", trusted: true
+brew "gh"
 brew "tailcat"
 cask "1password"
 cask "bambu-studio"
@@ -17,5 +18,4 @@ cask "google-chrome"
 cask "grok-bot"
 cask "rectangle"
 cask "schroneko/cdpclick/cdpclick", trusted: true
-cask "schroneko/exbright/exbright"
 cask "slack"
