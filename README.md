@@ -17,8 +17,9 @@ Homebrew の導入、この repo の clone、設定ファイルのリンク、`s
 - `.zshrc` / `.zshenv`
 - `.gitconfig`
 - `.ssh/config`
-- `.config/nvim/init.lua`
 - `Library/KeyBindings/DefaultKeyBinding.dict`
+
+`.vimrc` と `.config/git/ignore` は `setup.sh --link` の対象外です。repo版を使う場合は既存ファイルを確認・バックアップしてから手動でリンクしてください。
 
 ## アプリの同期
 

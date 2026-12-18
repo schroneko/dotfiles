@@ -2,7 +2,7 @@ set number
 set cursorline
 set clipboard+=unnamed
 set laststatus=0
-set cmdheight=0
+set cmdheight=1
 set title
 set titlestring=%t
 set shortmess+=F
@@ -36,7 +36,7 @@ nnoremap <Esc><Esc> :nohlsearch<Enter>
 nnoremap ;; :
 cnoreabbrev %y silent %y
 
-let s:dotfiles_dir = fnamemodify(resolve(expand('<sfile>:p')), ':h')
+
 let s:required_path_entries = ['/opt/homebrew/bin', '/usr/local/bin', '/usr/bin', '/bin', '/usr/sbin', '/sbin']
 let s:stable_path_entries = split($PATH, ':')
 for s:path_entry in s:required_path_entries
@@ -53,7 +53,6 @@ endfunction
 function! s:resolve_executable(name) abort
     let l:candidates = [
                 \ exepath(a:name),
-                \ expand('~/.volta/bin/' . a:name),
                 \ '/opt/homebrew/bin/' . a:name,
                 \ '/usr/local/bin/' . a:name,
                 \ ]
@@ -68,12 +67,6 @@ function! s:resolve_executable(name) abort
 endfunction
 
 let s:npx = s:resolve_executable('npx')
-let s:textlint_config = s:dotfiles_dir . '/.textlintrc.json'
-let s:textlint_cmd = s:with_stable_path(shellescape(s:npx)
-            \ . ' --yes'
-            \ . ' --package textlint'
-            \ . ' --package textlint-rule-preset-ja-spacing'
-            \ . ' textlint')
 
 function! RunFormatAndFix()
     let l:view = winsaveview()
@@ -100,26 +93,7 @@ function! RunFormatAndFix()
 
         echo "oxfmt: OK... "
 
-        " textlint (markdown のみ)
-        if &filetype == 'markdown'
-            let l:cmd_textlint = s:textlint_cmd
-                        \ . ' --config ' . shellescape(s:textlint_config)
-                        \ . ' --fix '
-                        \ . shellescape(l:tempfile)
-            let l:textlint_output = system(l:cmd_textlint)
-            let l:textlint_exit = v:shell_error
-
-            if l:textlint_exit == 2
-                echoerr "textlint error! " . l:textlint_output
-                return
-            elseif l:textlint_exit == 1
-                echo "Formatted & Fixed (Issues remain) ⚠️"
-            else
-                echo "Formatted & Fixed (Perfect) ✨"
-            endif
-        else
-            echo "Formatted (oxfmt) ✨"
-        endif
+        echo "Formatted (oxfmt) ✨"
 
         let l:final_lines = readfile(l:tempfile)
         let l:current_lines = getline(1, '$')

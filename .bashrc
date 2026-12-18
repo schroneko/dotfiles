@@ -27,11 +27,7 @@ export SAVEHIST=10000
 HISTCONTROL=ignoreboth:erasedups
 HISTFILESIZE=10000
 
-if command -v nvim &> /dev/null; then
-    export MANPAGER="nvim +Man!"
-else
-    export MANPAGER="col -b -x|vim -R -c 'set ft=man nolist nomod noma' -"
-fi
+export MANPAGER="col -b -x|vim -R -c 'set ft=man nolist nomod noma' -"
 
 _dotfiles_root() {
     local repo_path="github.com/schroneko/dotfiles"
@@ -56,11 +52,6 @@ fi
 
 alias grep='grep --color=auto'
 
-if command -v nvim &> /dev/null; then
-    export EDITOR=nvim
-    alias vim='nvim'
-    alias vi='nvim'
-fi
 
 note() {
   ${EDITOR:-vim} /tmp/note.md -c "setlocal buftype=nofile bufhidden=wipe noswapfile"
@@ -112,19 +103,6 @@ fi
 
 bind "set completion-ignore-case on"
 
-if command -v fzf &> /dev/null; then
-    eval "$(fzf --bash)"
-
-    if command -v ghq &> /dev/null; then
-        function ghq-fzf() {
-            local repo=$(ghq list -p | fzf)
-            if [[ -n "$repo" ]]; then
-                cd "$repo"
-            fi
-        }
-        bind -x '"\C-g": ghq-fzf'
-    fi
-fi
 
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases

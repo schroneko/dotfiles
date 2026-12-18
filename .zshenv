@@ -12,7 +12,7 @@ export CLAUDE_ENV_FILE="$HOME/.claude/env-loader.sh"
 if [[ -r "$HOME/.config/op/environment-id" ]]; then
     export OP_ENVIRONMENT_ID="$(<"$HOME/.config/op/environment-id")"
 fi
-export EDITOR=nvim
+export EDITOR=vim
 export LANG=en_US.UTF-8
 
 if [ -e "$HOME/.cargo/env" ]; then
