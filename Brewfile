@@ -7,6 +7,8 @@ tap "schroneko/hithint", trusted: true
 tap "schroneko/nicevoice-app", "https://github.com/schroneko/homebrew-nicevoice.git", trusted: true
 brew "ffmpeg"
 brew "gh"
+brew "ghq"
+brew "git-lfs"
 brew "node"
 brew "tailcat"
 brew "uv"
