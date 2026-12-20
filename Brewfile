@@ -8,6 +8,7 @@ tap "schroneko/nicevoice-app", "https://github.com/schroneko/homebrew-nicevoice.
 brew "ffmpeg"
 brew "gh"
 brew "tailcat"
+brew "uv"
 brew "yt-dlp"
 cask "1password"
 cask "bambu-studio"
