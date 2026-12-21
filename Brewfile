@@ -23,4 +23,5 @@ cask "discord"
 cask "fayazara/tap/screendrop", trusted: true
 cask "google-chrome"
 cask "grok-bot"
+cask "rectangle"
 cask "schroneko/cdpclick/cdpclick", trusted: true
