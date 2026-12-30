@@ -192,7 +192,7 @@ ensure_tailcat_ssh() {
     <array>
         <string>$(command -v tailcat)</string>
         <string>serve</string>
-        <string>--allow=nodekey:4b7a5d4ea7ee62b0a920660d245de3b332cc52a9a62a99e5949ba21f575cb40b,nodekey:a58fa31d0d995306cfb85e122260bac4031bd5c2208be0fabea0041a3066873f</string>
+        <string>--allow=nodekey:a58fa31d0d995306cfb85e122260bac4031bd5c2208be0fabea0041a3066873f</string>
         <string>--ssh-authorized-keys=$dir/authorized_keys</string>
         <string>ssh,5900</string>
     </array>
