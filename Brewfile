@@ -1,6 +1,7 @@
 # Apps shared by every Mac. scripts/sync.sh adds what you install and drops what you uninstall.
 
 tap "fayazara/tap"
+tap "oven-sh/bun"
 tap "schroneko/cdpclick", trusted: true
 tap "schroneko/exbright", trusted: true
 tap "schroneko/hithint", trusted: true
@@ -10,6 +11,7 @@ brew "gh"
 brew "ghq"
 brew "git-lfs"
 brew "node"
+brew "oven-sh/bun/bun", trusted: true
 brew "tailcat"
 brew "uv"
 brew "yt-dlp"
