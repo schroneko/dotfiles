@@ -108,3 +108,5 @@ autoload -Uz compinit && compinit -C
 export PATH="$HOME/.local/bin:$PATH"
 
 export PATH="/Users/username/.kimi-code/bin:$PATH"
+
+export PATH="/Users/username/.lor/bin:$PATH"
