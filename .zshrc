@@ -48,24 +48,7 @@ fi
 
 alias grep='grep --color=auto'
 
-
-note() {
-  ${EDITOR:-vim} -c "setlocal buftype=nofile bufhidden=wipe noswapfile filetype=markdown"
-}
 alias dl='yt-dlp -o "%(title)s.%(ext)s"'
-
-claude() {
-    if [[ "$PWD" == "$HOME" ]]; then
-        local scratch="$HOME/Documents/ClaudeCode/$(date +%Y-%m-%d)"
-        mkdir -p "$scratch" || return 1
-        (cd "$scratch" && command claude "$@")
-    else
-        command claude "$@"
-    fi
-}
-
-
-
 
 precmd() {
   if [ -z "$_FIRST_PROMPT" ]; then
